@@ -1,6 +1,9 @@
 # Claude Code
 .claude/
 
+# Config (contains API keys & secrets)
+config/config.php
+
 # Environment
 .env
 .env.local
