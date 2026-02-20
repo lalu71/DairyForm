@@ -118,9 +118,8 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="contact-social-card">
                     <h4>Follow Us</h4>
                     <div class="social-links-large">
-                        <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="javascript:void(0);" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@PurvanchalDairyfarm" class="social-link youtube"><i class="fab fa-youtube"></i></a>
                         <a href="https://wa.me/<?= SITE_WHATSAPP ?>" class="social-link whatsapp"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
@@ -131,7 +130,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="map-section mt-5 animate-on-scroll fade-up">
             <h3 class="text-center mb-3">Find Us on Map</h3>
             <div class="map-wrapper">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3451.5!2d76.6!3d29.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDU0JzAwLjAiTiA3NsKwMzYnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d20275.959984652578!2d83.05909579381293!3d26.05588797609847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3991b00716aea437%3A0x7db5173ef4ca9a05!2sBegpur%20Aima%2C%20Uttar%20Pradesh%20276206!5e0!3m2!1sen!2sin!4v1771618807106!5m2!1sen!2sin"
                         width="100%" height="400" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>

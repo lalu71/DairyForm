@@ -3,7 +3,7 @@
  * Home Page - PM Dairy Farm
  */
 $pageTitle = 'Home';
-$pageDescription = 'PM Dairy - Pure Milk, Pure Life. Farm fresh A2 cow milk, desi ghee, paneer, dahi and more delivered daily from our farm in Haryana.';
+$pageDescription = 'Purvanchal Dairyfarm Dairy - Pure Milk, Pure Life. Farm fresh A2 cow milk, desi ghee, paneer, dahi and more delivered daily from our farm in Haryana.';
 
 require_once 'config/config.php';
 
@@ -24,13 +24,13 @@ $testimonials = $db->fetchAll("SELECT * FROM testimonials WHERE is_approved = 1 
 
 // Stats
 $stats = [
-    'cattle' => getSetting('total_cattle') ?: '150+',
-    'production' => getSetting('daily_production') ?: '2000+',
-    'experience' => getSetting('years_experience') ?: '15+',
-    'customers' => getSetting('happy_customers') ?: '5000+'
+    'cattle' => getSetting('total_cattle') ?: '10+',
+    'production' => getSetting('daily_production') ?: '50+',
+    'experience' => getSetting('years_experience') ?: '1+',
+    'customers' => getSetting('happy_customers') ?: '100+'
 ];
 
-require_once 'includes/header.php';
+require_once 'includes/header.php';  
 ?>
 
 <!-- Hero Section -->
@@ -38,37 +38,33 @@ require_once 'includes/header.php';
     <div class="hero-bg">
         <div class="hero-overlay"></div>
     </div>
-    <div class="container">
-        <div class="hero-split">
-            <div class="hero-content animate-on-scroll fade-up">
-                <span class="hero-badge">🥛 100% Pure & Natural</span>
-                <h1 class="hero-title"><?= SITE_NAME ?></h1>
-                <p class="hero-tagline"><?= SITE_TAGLINE ?></p>
-                <p class="hero-desc">Experience the purity of farm-fresh dairy products delivered straight from our hygienic farm to your doorstep every morning.</p>
-                <div class="hero-trust-points">
-                    <span><i class="fas fa-leaf"></i> 100% Organic</span>
-                    <span><i class="fas fa-truck"></i> Daily Delivery</span>
-                    <span><i class="fas fa-certificate"></i> FSSAI Certified</span>
+        <div class="container">
+            <div class="hero-split">
+                <div class="hero-content animate-on-scroll fade-up">
+                    <span class="hero-badge">🥛 100% Pure & Natural</span>
+                    <h1 class="hero-title"><?= SITE_NAME ?></h1>
+                    <p class="hero-tagline"><?= SITE_TAGLINE ?></p>
+                    <p class="hero-desc">Experience the purity of farm-fresh dairy products delivered straight from our hygienic farm to your doorstep every morning.</p>
+                    <div class="hero-trust-points">
+                        <span><i class="fas fa-leaf"></i> 100% Organic</span>
+                        <span><i class="fas fa-truck"></i> Daily Delivery</span>
+                        <span><i class="fas fa-certificate"></i> FSSAI Certified</span>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="<?= SITE_URL ?>/pages/products.php" class="btn btn-gold btn-lg">
+                            <i class="fas fa-shopping-bag"></i> Order Now
+                        </a>
+                        <a href="<?= SITE_URL ?>/pages/farm-visit.php" class="btn btn-outline-white btn-lg">
+                            <i class="fas fa-tractor"></i> Visit Our Farm
+                        </a>
+                    </div>
                 </div>
-                <div class="hero-buttons">
-                    <a href="<?= SITE_URL ?>/pages/products.php" class="btn btn-gold btn-lg">
-                        <i class="fas fa-shopping-bag"></i> Order Now
-                    </a>
-                    <a href="<?= SITE_URL ?>/pages/farm-visit.php" class="btn btn-outline-white btn-lg">
-                        <i class="fas fa-tractor"></i> Visit Our Farm
-                    </a>
+                <div class="hero-image animate-on-scroll fade-up">
+                    <div class="hero-image-wrapper">
+                        <img src="<?= ASSETS_URL ?>/banner.png" alt="Purvanchal Dairyfarm Dairy Farm" loading="lazy"
+                            onerror="this.onerror=null; this.src='<?= ASSETS_URL ?>/error_image.png';">
+                    </div>
                 </div>
-            </div>
-            <div class="hero-image animate-on-scroll fade-up">
-                <div class="hero-image-wrapper">
-                    <img src="<?= ASSETS_URL ?>/images/farm/hero-dairy.jpg" alt="Fresh Dairy Products - PM Dairy Farm"
-                         onerror="this.src='https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=700&q=80'">
-                </div>
-                <div class="hero-image-badge">
-                    <span class="hero-badge-number"><?= $stats['experience'] ?></span>
-                    <span class="hero-badge-text">Years of Trust</span>
-                </div>
-            </div>
         </div>
     </div>
     <div class="hero-scroll-indicator">
@@ -82,22 +78,22 @@ require_once 'includes/header.php';
         <div class="stats-grid">
             <div class="stat-card animate-on-scroll fade-up">
                 <div class="stat-icon"><i class="fas fa-cow"></i></div>
-                <div class="stat-number" data-count="150" data-suffix="+">0</div>
+                <div class="stat-number" data-count="<?= $stats['cattle'] ?>" data-suffix="+"><?= $stats['cattle'] ?></div>
                 <div class="stat-label">Total Cattle</div>
             </div>
             <div class="stat-card animate-on-scroll fade-up" style="animation-delay:0.1s">
                 <div class="stat-icon"><i class="fas fa-flask"></i></div>
-                <div class="stat-number" data-count="2000" data-suffix="+">0</div>
+                <div class="stat-number" data-count="<?= $stats['production'] ?>" data-suffix="+"><?= $stats['production'] ?></div>
                 <div class="stat-label">Daily Litres</div>
             </div>
             <div class="stat-card animate-on-scroll fade-up" style="animation-delay:0.2s">
                 <div class="stat-icon"><i class="fas fa-award"></i></div>
-                <div class="stat-number" data-count="15" data-suffix="+">0</div>
+                <div class="stat-number" data-count="<?= $stats['experience'] ?>" data-suffix="+"><?= $stats['experience'] ?></div>
                 <div class="stat-label">Years Experience</div>
             </div>
             <div class="stat-card animate-on-scroll fade-up" style="animation-delay:0.3s">
                 <div class="stat-icon"><i class="fas fa-smile"></i></div>
-                <div class="stat-number" data-count="5000" data-suffix="+">0</div>
+                <div class="stat-number" data-count="<?= $stats['customers'] ?>" data-suffix="+"><?= $stats['customers'] ?></div>
                 <div class="stat-label">Happy Customers</div>
             </div>
         </div>
@@ -108,7 +104,6 @@ require_once 'includes/header.php';
 <section class="section section-cream" id="featured-products">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Our Products</span>
             <h2 class="section-title">Farm Fresh Dairy Products</h2>
             <p class="section-subtitle">Handpicked products from our farm, delivered fresh to your doorstep daily</p>
         </div>
@@ -139,7 +134,7 @@ require_once 'includes/header.php';
                                 </h3>
                                 <p class="product-weight"><?= htmlspecialchars($product['weight']) ?></p>
                                 <div class="product-price-row">
-                                    <span class="product-price"><?= formatPrice($product['price']) ?></span>
+                                    <span><b><?= formatPrice($product['price']) ?></b></span>
                                     <?php if ($product['compare_price'] && $product['compare_price'] > $product['price']): ?>
                                         <span class="product-compare-price"><?= formatPrice($product['compare_price']) ?></span>
                                     <?php endif; ?>
@@ -167,8 +162,8 @@ require_once 'includes/header.php';
         <div class="story-grid">
             <div class="story-image animate-on-scroll slide-left">
                 <div class="story-image-wrapper">
-                    <img src="<?= ASSETS_URL ?>/images/farm/farm-story.jpg" alt="PM Dairy Farm" loading="lazy"
-                         onerror="this.src='https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=80'">
+                    <img src="<?= ASSETS_URL ?>/farm/story_image.jpg" alt="Purvanchal Dairyfarm Dairy Farm" loading="lazy"
+                         onerror="this.onerror=null; this.src='<?= ASSETS_URL ?>/error_image.png';">
                     <div class="story-experience-badge">
                         <span class="exp-number"><?= $stats['experience'] ?></span>
                         <span class="exp-text">Years of Excellence</span>
@@ -176,10 +171,9 @@ require_once 'includes/header.php';
                 </div>
             </div>
             <div class="story-content animate-on-scroll slide-right">
-                <span class="section-tag">Our Story</span>
                 <h2 class="section-title">A Legacy of Purity Since Generations</h2>
-                <p>PM Dairy is a family-owned dairy farm nestled in the heart of Haryana. What started as a small family farm with just a few cows has now grown into a modern dairy facility serving thousands of families with pure, farm-fresh dairy products.</p>
-                <p>We believe in the ancient Indian tradition of treating our cattle as family. Every cow and buffalo at PM Dairy is cared for with love, fed organic fodder, and never given any artificial hormones or injections.</p>
+                <p>Purvanchal Dairyfarm Dairy is a family-owned dairy farm nestled in the heart of Haryana. What started as a small family farm with just a few cows has now grown into a modern dairy facility serving thousands of families with pure, farm-fresh dairy products.</p>
+                <p>We believe in the ancient Indian tradition of treating our cattle as family. Every cow and buffalo at Purvanchal Dairyfarm Dairy is cared for with love, fed organic fodder, and never given any artificial hormones or injections.</p>
                 <div class="story-features">
                     <div class="story-feature">
                         <i class="fas fa-check-circle"></i>
@@ -210,7 +204,6 @@ require_once 'includes/header.php';
 <section class="section section-cream" id="how-we-work">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Our Process</span>
             <h2 class="section-title">How We Work</h2>
             <p class="section-subtitle">From our happy cattle to your doorstep — every step is done with care and hygiene</p>
         </div>
@@ -220,7 +213,6 @@ require_once 'includes/header.php';
                 <div class="process-icon">
                     <span>🐄</span>
                 </div>
-                <div class="process-number">01</div>
                 <h3>Happy Cattle</h3>
                 <p>Our cows and buffaloes are raised with love, fed organic fodder, and live in comfortable, clean sheds.</p>
             </div>
@@ -229,7 +221,6 @@ require_once 'includes/header.php';
                 <div class="process-icon">
                     <span>🥛</span>
                 </div>
-                <div class="process-number">02</div>
                 <h3>Hygienic Milking</h3>
                 <p>Milking is done using modern machines in a sanitized milking parlour, maintaining the highest hygiene standards.</p>
             </div>
@@ -238,7 +229,6 @@ require_once 'includes/header.php';
                 <div class="process-icon">
                     <span>❄️</span>
                 </div>
-                <div class="process-number">03</div>
                 <h3>Chilled Storage</h3>
                 <p>Milk is immediately cooled in our bulk milk chilling plant to 4°C to preserve freshness and nutrition.</p>
             </div>
@@ -247,7 +237,6 @@ require_once 'includes/header.php';
                 <div class="process-icon">
                     <span>🚚</span>
                 </div>
-                <div class="process-number">04</div>
                 <h3>Fresh Delivery</h3>
                 <p>Products are packed and delivered fresh to your doorstep every morning before breakfast time.</p>
             </div>
@@ -259,7 +248,6 @@ require_once 'includes/header.php';
 <section class="section" id="testimonials">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Testimonials</span>
             <h2 class="section-title">What Our Customers Say</h2>
             <p class="section-subtitle">Don't just take our word for it — hear from our happy customers</p>
         </div>
@@ -311,7 +299,6 @@ require_once 'includes/header.php';
     <div class="cta-overlay"></div>
     <div class="container">
         <div class="cta-content animate-on-scroll fade-up">
-            <span class="cta-badge">🌿 Experience Farm Life</span>
             <h2 class="cta-title">Visit Our Farm</h2>
             <p class="cta-text">Come see where your food comes from. Walk through our green pastures, meet our happy cattle, and experience the joy of farm life with your family.</p>
             <a href="<?= SITE_URL ?>/pages/farm-visit.php" class="btn btn-gold btn-lg">
@@ -325,7 +312,6 @@ require_once 'includes/header.php';
 <section class="section section-cream" id="subscription-preview">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Save More</span>
             <h2 class="section-title">Subscription Plans</h2>
             <p class="section-subtitle">Never run out of fresh dairy — subscribe and get daily delivery at your doorstep</p>
         </div>

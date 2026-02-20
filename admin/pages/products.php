@@ -133,7 +133,7 @@ $categories = $db->fetchAll("SELECT * FROM categories ORDER BY name ASC");
             <i class="fas fa-times"></i> Cancel
         </button>
     </div>
-    <form id="product-form" enctype="multipart/form-data" style="padding:20px;">
+    <form id="product-form" method="post" enctype="multipart/form-data" style="padding:20px;">
         <input type="hidden" id="product-id" name="product_id" value="">
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
@@ -209,7 +209,7 @@ $categories = $db->fetchAll("SELECT * FROM categories ORDER BY name ASC");
         <div class="form-group">
             <label class="form-label">Product Images (max 5)</label>
             <input type="file" name="images[]" id="p-images" class="form-input" multiple accept="image/*">
-            <small class="text-muted">Supported: JPG, PNG, WebP, GIF. Max 5MB each.</small>
+            <small class="text-muted">Supported: JPG, PNG, WebP, JPG, GIF. Max 5MB each.</small>
         </div>
 
         <div style="display:flex; gap:10px; margin-top:20px;">
@@ -260,6 +260,7 @@ $categories = $db->fetchAll("SELECT * FROM categories ORDER BY name ASC");
 }
 </style>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
     const $formCard = $('#product-form-card');
@@ -308,6 +309,16 @@ $(document).ready(function() {
         const productId = $('#product-id').val();
         const formData = new FormData(this);
 
+        // IMAGE SIZE CHECK
+        const files = $('#p-images')[0].files;
+
+        for (let i = 0; i < files.length; i++) {
+            if (files[i].size > 5 * 1024 * 1024) {
+                showToast("Image must be less than 5MB", "error");
+                return; // STOP submit
+            }
+        }
+
         // Checkbox handling
         if (!$('#p-featured').is(':checked')) {
             formData.set('is_featured', '0');
@@ -317,13 +328,14 @@ $(document).ready(function() {
         if (productId) {
             // Update existing product via PUT (send as POST with fields)
             url = SITE_URL + '/api/products/manage.php?id=' + productId;
-            // For update we use a different approach since PUT doesn't support FormData easily
-            // We'll use POST with _method override or just send as AJAX
+    
             $.ajax({
                 url: url,
-                method: 'PUT',
-                data: $.param(Object.fromEntries(formData.entries())),
-                contentType: 'application/x-www-form-urlencoded',
+                method: 'POST',   // IMPORTANT CHANGE
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {'X-HTTP-Method-Override': 'PUT'},
                 success: function(res) {
                     if (res.success) {
                         showToast('Product updated successfully', 'success');
@@ -367,7 +379,8 @@ $(document).ready(function() {
 
         $.ajax({
             url: SITE_URL + '/api/products/manage.php?id=' + productId,
-            method: 'PUT',
+            method: 'POST',
+            headers: {'X-HTTP-Method-Override': 'PUT'},
             data: 'is_featured=' + isFeatured,
             contentType: 'application/x-www-form-urlencoded',
             success: function(res) {

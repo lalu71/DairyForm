@@ -85,10 +85,9 @@ $loggedInUser = Auth::getUser();
                         <a href="mailto:<?= SITE_EMAIL ?>"><i class="fas fa-envelope"></i> <?= SITE_EMAIL ?></a>
                     </div>
                     <div class="header-social">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                        <a href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram instagram-icon"></i></a>
+                        <a href="https://www.youtube.com/@PurvanchalDairyfarm" aria-label="YouTube"> <i class="fab fa-youtube youtube-icon"></i></a>
+                        <a href="#" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp whatsapp-icon"></i></a>
                     </div>
                 </div>
             </div>

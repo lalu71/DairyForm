@@ -11,7 +11,8 @@ header('Content-Type: application/json');
 
 $admin = Auth::requireAdmin();
 $db = Database::getInstance();
-$method = $_SERVER['REQUEST_METHOD'];
+// $method = $_SERVER['REQUEST_METHOD'];
+$method = $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ?? $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'POST') {
     $name = sanitize($_POST['name'] ?? '');
@@ -39,24 +40,36 @@ if ($method === 'POST') {
 
     // Handle image uploads
     $images = [];
+    // Handle image upload on update
     if (!empty($_FILES['images'])) {
+
         $files = $_FILES['images'];
-        $count = is_array($files['name']) ? count($files['name']) : 1;
-        for ($i = 0; $i < min($count, 5); $i++) {
-            $file = [
-                'name' => is_array($files['name']) ? $files['name'][$i] : $files['name'],
-                'tmp_name' => is_array($files['tmp_name']) ? $files['tmp_name'][$i] : $files['tmp_name'],
-                'size' => is_array($files['size']) ? $files['size'][$i] : $files['size'],
-                'error' => is_array($files['error']) ? $files['error'][$i] : $files['error']
-            ];
-            if ($file['error'] === UPLOAD_ERR_OK) {
+
+        for ($i = 0; $i < min(count($files['name']), 5); $i++) {
+
+            if ($files['error'][$i] === UPLOAD_ERR_OK) {
+                if ($files['size'][$i] > $MAX_IMAGE_SIZE) {
+                    jsonResponse([ 'success' => false, 'message' => 'Each image must be less than 5MB' ], 422);
+                }
+
+                $file = [
+                    'name' => $files['name'][$i],
+                    'tmp_name' => $files['tmp_name'][$i],
+                    'size' => $files['size'][$i],
+                    'error' => $files['error'][$i]
+                ];
+
                 $result = uploadImage($file, 'products');
+
                 if ($result['success']) {
                     $images[] = $result['path'];
                 }
             }
         }
     }
+
+    $imagesJson = json_encode($images);
+// ===== END IMAGE UPDATE =====
 
     $imagesJson = json_encode($images);
 
@@ -74,7 +87,8 @@ if ($method === 'PUT') {
     $id = intval($_GET['id'] ?? 0);
     if ($id <= 0) jsonResponse(['success' => false, 'message' => 'Product ID required'], 400);
 
-    parse_str(file_get_contents('php://input'), $data);
+    // parse_str(file_get_contents('php://input'), $data);
+    $data = $_POST;
 
     $fields = [];
     $params = [];
@@ -119,6 +133,55 @@ if ($method === 'PUT') {
         $params[] = intval($data['is_available']);
         $types .= 'i';
     }
+
+    // ===== IMAGE UPDATE SUPPORT =====
+    if (!empty($_FILES['images']) && $_FILES['images']['name'][0] != '') {
+
+        $existingProduct = $db->fetchOne(
+            "SELECT images FROM products WHERE id = ?",
+            [$id],
+            'i'
+        );
+
+        if ($existingProduct) {
+            $oldImages = json_decode($existingProduct['images'] ?? '[]', true) ?: [];
+            foreach ($oldImages as $img) {
+                deleteImage($img);
+            }
+        }
+
+        $images = [];
+        $files = $_FILES['images'];
+
+        for ($i = 0; $i < min(count($files['name']), 5); $i++) {
+
+            if ($files['error'][$i] === UPLOAD_ERR_OK) {
+                if ($files['size'][$i] > $MAX_IMAGE_SIZE) {
+                    jsonResponse([ 'success' => false,  'message' => 'Each image must be less than 5MB' ], 422);
+                }
+
+                $file = [
+                    'name' => $files['name'][$i],
+                    'tmp_name' => $files['tmp_name'][$i],
+                    'size' => $files['size'][$i],
+                    'error' => $files['error'][$i]
+                ];
+
+                $result = uploadImage($file, 'products');
+
+                if ($result['success']) {
+                    $images[] = $result['path'];
+                }
+            }
+        }
+
+        if (!empty($images)) {
+            $fields[] = "images = ?";
+            $params[] = json_encode($images);
+            $types   .= 's';
+        }
+    }
+    // ===== END IMAGE UPDATE =====
 
     if (empty($fields)) {
         jsonResponse(['success' => false, 'message' => 'No fields to update'], 400);

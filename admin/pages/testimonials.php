@@ -145,6 +145,7 @@ $testimonials = $db->fetchAll("SELECT * FROM testimonials ORDER BY created_at DE
     </form>
 </div>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
     const $formCard = $('#testimonial-form-card');

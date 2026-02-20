@@ -212,7 +212,7 @@ require_once INCLUDES_PATH . 'header.php';
                             </h3>
                             <p class="product-weight"><?= htmlspecialchars($product['weight']) ?></p>
                             <div class="product-price-row">
-                                <span class="product-price"><?= formatPrice($product['price']) ?></span>
+                                <span><?= formatPrice($product['price']) ?></span>
                                 <?php if (!empty($product['compare_price']) && $product['compare_price'] > $product['price']): ?>
                                     <span class="product-compare-price"><?= formatPrice($product['compare_price']) ?></span>
                                 <?php endif; ?>

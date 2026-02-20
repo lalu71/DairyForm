@@ -31,7 +31,6 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Save More</span>
             <h2 class="section-title">Choose Your Plan</h2>
             <p class="section-subtitle">Select a plan, pick your products, and enjoy fresh delivery every day</p>
         </div>

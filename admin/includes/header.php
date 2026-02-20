@@ -34,7 +34,7 @@ $unreadContacts = $db->fetchOne("SELECT COUNT(*) as c FROM contacts WHERE is_rea
         <div class="admin-sidebar-header">
             <a href="<?= SITE_URL ?>/admin/" class="admin-logo">
                 <span>🐄</span>
-                <span>PM Dairy</span>
+                <span>Purvanchal Dairyfarm</span>
             </a>
             <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
         </div>

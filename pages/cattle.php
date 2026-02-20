@@ -31,7 +31,6 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Our Pride</span>
             <h2 class="section-title">The Finest Dairy Breeds</h2>
             <p class="section-subtitle">At PM Dairy, we raise the finest indigenous and cross-bred cattle. Each breed is chosen for its unique milk quality, health benefits, and adaptability to our local climate.</p>
         </div>

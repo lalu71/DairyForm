@@ -32,12 +32,6 @@ require_once INCLUDES_PATH . 'header.php';
         <div class="page-hero-content animate-on-scroll fade-up">
             <h1 class="page-hero-title">About Us</h1>
             <p class="page-hero-subtitle">Our journey from a small family farm to Haryana's trusted dairy brand</p>
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <ul class="breadcrumb-list">
-                    <li><a href="<?= SITE_URL ?>/">Home</a></li>
-                    <li class="active">About Us</li>
-                </ul>
-            </nav>
         </div>
     </div>
 </section>
@@ -48,10 +42,8 @@ require_once INCLUDES_PATH . 'header.php';
         <div class="story-grid">
             <div class="story-image animate-on-scroll slide-left">
                 <div class="story-image-wrapper">
-                    <img src="<?= ASSETS_URL ?>/images/farm/farm-story.jpg"
-                         alt="PM Dairy Farm - Our Story"
-                         loading="lazy"
-                         onerror="this.src='https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=80'">
+                    <img src="<?= ASSETS_URL ?>/farm/story_image.jpg" alt="Purvanchal Dairyfarm Dairy Farm" loading="lazy"
+                         onerror="this.onerror=null; this.src='<?= ASSETS_URL ?>/error_image.png';">
                     <div class="story-experience-badge">
                         <span class="exp-number"><?= $stats['experience'] ?></span>
                         <span class="exp-text">Years of Excellence</span>
@@ -59,11 +51,10 @@ require_once INCLUDES_PATH . 'header.php';
                 </div>
             </div>
             <div class="story-content animate-on-scroll slide-right">
-                <span class="section-tag">Our Story</span>
                 <h2 class="section-title">A Legacy of Purity Since 2009</h2>
-                <p>PM Dairy began as a humble family endeavour in the fertile lands of Village Khanpur, Tehsil Pehowa, District Kurukshetra, Haryana. What started with a handful of indigenous cows and an unwavering belief in purity has blossomed into one of the region's most trusted dairy brands.</p>
-                <p>Our founder, <strong>Shri Prem Singh</strong>, envisioned a dairy farm that would honour the ancient Indian tradition of treating cattle as family while embracing modern hygiene and quality standards. Every drop of milk that leaves our farm carries his dedication to purity and the blessings of our beloved cattle.</p>
-                <p>Today, PM Dairy serves thousands of families across the region, delivering farm-fresh milk, ghee, paneer, dahi, and more - products made with the same love and care that defined our very first day.</p>
+                <p>Purvanchal Dairyfarm Dairy began as a humble family endeavour in the fertile lands of Village Begpur, Tehsil Nizamabad, District Azamgarh, Uattar Pradesh. What started with a handful of indigenous cows and an unwavering belief in purity has blossomed into one of the region's most trusted dairy brands.</p>
+                <p>Our founder, <strong>Shri Himanshu Maurya</strong>, envisioned a dairy farm that would honour the ancient Indian tradition of treating cattle as family while embracing modern hygiene and quality standards. Every drop of milk that leaves our farm carries his dedication to purity and the blessings of our beloved cattle.</p>
+                <p>Today, Purvanchal Dairyfarm Dairy serves thousands of families across the region, delivering farm-fresh milk, ghee, paneer, dahi, and more - products made with the same love and care that defined our very first day.</p>
                 <div class="story-features">
                     <div class="story-feature">
                         <i class="fas fa-check-circle"></i>
@@ -91,7 +82,6 @@ require_once INCLUDES_PATH . 'header.php';
 <section class="section section-cream" id="milestones">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Our Journey</span>
             <h2 class="section-title">Milestones That Define Us</h2>
             <p class="section-subtitle">From a small dream to a thriving dairy farm - here is how we grew over the years</p>
         </div>
@@ -105,7 +95,7 @@ require_once INCLUDES_PATH . 'header.php';
                 <div class="timeline-content">
                     <span class="timeline-year">2009</span>
                     <h3 class="timeline-title">The Beginning</h3>
-                    <p>PM Dairy Farm was founded by Shri Prem Singh with a vision to provide pure, unadulterated dairy products. Starting with just a few indigenous cows in a modest shed, the foundation of trust and quality was laid.</p>
+                    <p>Purvanchal Dairyfarm Dairy Farm was founded by Shri Himanshu Maurya with a vision to provide pure, unadulterated dairy products. Starting with just a few indigenous cows in a modest shed, the foundation of trust and quality was laid.</p>
                 </div>
             </div>
 
@@ -176,19 +166,18 @@ require_once INCLUDES_PATH . 'header.php';
 <section class="section" id="founder">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Our Founder</span>
-            <h2 class="section-title">The Man Behind PM Dairy</h2>
+            <h2 class="section-title">The Man Behind Purvanchal Dairyfarm Dairy</h2>
         </div>
 
         <div class="founder-grid">
             <div class="founder-image animate-on-scroll slide-left">
                 <div class="founder-image-wrapper">
-                    <img src="<?= ASSETS_URL ?>/images/team/founder.jpg"
+                    <img src="<?= ASSETS_URL ?>/team/owner.png"
                          alt="Shri Prem Singh - Founder, PM Dairy Farm"
                          loading="lazy"
                          onerror="this.src='https://ui-avatars.com/api/?name=Prem+Singh&size=400&background=1A3C2A&color=FDF8F0&font-size=0.35'">
                     <div class="founder-name-badge">
-                        <span class="founder-name-text">Shri Prem Singh</span>
+                        <span class="founder-name-text">Shri Himanshu Maurya</span>
                         <span class="founder-role-text">Founder & Owner</span>
                     </div>
                 </div>
@@ -199,20 +188,20 @@ require_once INCLUDES_PATH . 'header.php';
                     <p>I grew up watching my father care for our two cows every morning before sunrise. That love, that discipline, that respect for the animal - it shaped who I am. When I started PM Dairy in 2009, I made a promise to myself and to every family that would trust us: <strong>we will never compromise on purity</strong>.</p>
                     <p>Every cow in our farm is like family to us. We feed them fresh organic fodder, give them clean water, and let them roam freely. Happy cattle give the purest milk - this is not just a belief, it is our everyday practice.</p>
                     <p>My dream was simple - to bring the same pure, fresh milk that my mother used to give us as children, to every household in our community. Today, seeing thousands of families trust us with their daily nutrition is the greatest blessing I could ask for.</p>
-                    <cite>- Shri Prem Singh, Founder</cite>
+                    <cite>- Shri Himanshu Maurya, Founder</cite>
                 </blockquote>
                 <div class="founder-details">
                     <div class="founder-detail-item">
                         <i class="fas fa-map-marker-alt"></i>
-                        <span>Village Khanpur, Kurukshetra, Haryana</span>
+                        <span>Village Begpur, Tehsil Nizamabad, District Azamgarh, Uattar Pradesh</span>
                     </div>
                     <div class="founder-detail-item">
                         <i class="fas fa-heart"></i>
-                        <span>15+ Years of Dedication to Dairy Farming</span>
+                        <span>1+ Years of Dedication to Dairy Farming</span>
                     </div>
                     <div class="founder-detail-item">
                         <i class="fas fa-award"></i>
-                        <span>Recognised by Haryana Dairy Development Board</span>
+                        <span>Recognised by Uattar Pradesh Dairy Development Board</span>
                     </div>
                 </div>
             </div>
@@ -224,9 +213,8 @@ require_once INCLUDES_PATH . 'header.php';
 <section class="section section-cream" id="mission-vision">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">What Drives Us</span>
             <h2 class="section-title">Mission, Vision & Values</h2>
-            <p class="section-subtitle">The principles that guide everything we do at PM Dairy</p>
+            <p class="section-subtitle">The principles that guide everything we do at Purvanchal Dairyfarm Dairy</p>
         </div>
 
         <div class="mvv-grid">
@@ -245,7 +233,7 @@ require_once INCLUDES_PATH . 'header.php';
             </div>
 
             <!-- Vision -->
-            <div class="mvv-card mvv-card-highlight animate-on-scroll fade-up" style="animation-delay: 0.15s">
+            <div class="mvv-card animate-on-scroll fade-up">
                 <div class="mvv-icon">
                     <i class="fas fa-eye"></i>
                 </div>
@@ -279,7 +267,6 @@ require_once INCLUDES_PATH . 'header.php';
 <section class="section" id="certifications">
     <div class="container">
         <div class="section-header animate-on-scroll fade-up">
-            <span class="section-tag">Quality Assurance</span>
             <h2 class="section-title">Our Certifications</h2>
             <p class="section-subtitle">Trusted certifications that guarantee the quality and safety of our products</p>
         </div>
@@ -331,34 +318,6 @@ require_once INCLUDES_PATH . 'header.php';
                 <h3 class="cert-name">Organic India</h3>
                 <p class="cert-desc">Certified organic dairy practices - our cattle are fed organically grown fodder, free from pesticides, GMOs, and artificial growth hormones.</p>
                 <span class="cert-badge"><i class="fas fa-check-circle"></i> Verified</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==================== FARM STATS ==================== -->
-<section class="stats-section" id="about-stats">
-    <div class="container">
-        <div class="stats-grid">
-            <div class="stat-card animate-on-scroll fade-up">
-                <div class="stat-icon"><i class="fas fa-tractor"></i></div>
-                <div class="stat-number" data-count="50" data-suffix=" Acres">0</div>
-                <div class="stat-label">Farm Area</div>
-            </div>
-            <div class="stat-card animate-on-scroll fade-up" style="animation-delay: 0.1s">
-                <div class="stat-icon"><i class="fas fa-cow"></i></div>
-                <div class="stat-number" data-count="150" data-suffix="+">0</div>
-                <div class="stat-label">Total Cattle</div>
-            </div>
-            <div class="stat-card animate-on-scroll fade-up" style="animation-delay: 0.2s">
-                <div class="stat-icon"><i class="fas fa-flask"></i></div>
-                <div class="stat-number" data-count="2000" data-suffix="+ L">0</div>
-                <div class="stat-label">Daily Production</div>
-            </div>
-            <div class="stat-card animate-on-scroll fade-up" style="animation-delay: 0.3s">
-                <div class="stat-icon"><i class="fas fa-smile"></i></div>
-                <div class="stat-number" data-count="5000" data-suffix="+">0</div>
-                <div class="stat-label">Happy Customers</div>
             </div>
         </div>
     </div>

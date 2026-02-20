@@ -17,11 +17,9 @@
                         </a>
                         <p class="footer-about">We are a family-owned dairy farm committed to delivering pure, fresh, and nutritious dairy products straight from our farm to your doorstep.</p>
                         <div class="footer-social">
-                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="javascript:void(0);" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/@PurvanchalDairyfarm" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                             <a href="https://wa.me/<?= SITE_WHATSAPP ?>" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                         </div>
                     </div>
 
@@ -87,9 +85,9 @@
                 <div class="footer-bottom-content">
                     <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?>. All Rights Reserved.</p>
                     <div class="footer-bottom-links">
-                        <a href="#">Privacy Policy</a>
-                        <a href="#">Terms & Conditions</a>
-                        <a href="#">Refund Policy</a>
+                        <a href="javascript:void(0);">Privacy Policy</a>
+                        <a href="javascript:void(0);">Terms & Conditions</a>
+                        <a href="javascript:void(0);#">Refund Policy</a>
                     </div>
                 </div>
             </div>
@@ -117,6 +115,49 @@
             </div>
         </div>
     </div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const track = document.querySelector(".slider-track");
+    const cards = document.querySelectorAll(".testimonial-card");
+    const dots = document.querySelectorAll(".slider-dot");
+    const prevBtn = document.querySelector(".slider-prev");
+    const nextBtn = document.querySelector(".slider-next");
+
+    let currentIndex = 0;
+    const totalSlides = cards.length;
+
+    function updateSlider() {
+        const slideWidth = cards[0].offsetWidth;
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentIndex);
+        });
+    }
+
+    nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateSlider();
+    });
+
+    prevBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateSlider();
+    });
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateSlider();
+        });
+    });
+
+    window.addEventListener("resize", updateSlider);
+
+});
+</script>
 
     <!-- jQuery -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
