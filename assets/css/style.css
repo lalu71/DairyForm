@@ -2039,6 +2039,20 @@ p {
   color: var(--text-input);
 }
 
+.founder-image-wrapper img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Mobile ke liye top crop */
+@media (max-width: 768px){
+    .founder-image-wrapper img{
+        object-position: top;
+    }
+}
+
 /* --------------------------------------------------------------------------
    18. FOOTER
    -------------------------------------------------------------------------- */

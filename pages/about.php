@@ -175,7 +175,7 @@ require_once INCLUDES_PATH . 'header.php';
                     <img src="<?= ASSETS_URL ?>/team/owner.png"
                          alt="Shri Prem Singh - Founder, PM Dairy Farm"
                          loading="lazy"
-                         onerror="this.src='https://ui-avatars.com/api/?name=Prem+Singh&size=400&background=1A3C2A&color=FDF8F0&font-size=0.35'">
+                         onerror="this.onerror=null; this.src='<?= ASSETS_URL ?>/error_image.png';">
                     <div class="founder-name-badge">
                         <span class="founder-name-text">Shri Himanshu Maurya</span>
                         <span class="founder-role-text">Founder & Owner</span>

@@ -31,5 +31,8 @@
             <script src="<?= $js ?>"></script>
         <?php endforeach; ?>
     <?php endif; ?>
+    <?php if (isset($adminPageScript)): ?>
+        <script><?= $adminPageScript ?></script>
+    <?php endif; ?>
 </body>
 </html>

@@ -72,13 +72,13 @@ if ($action === 'create-order') {
 
     $payload = [
         'order_id'       => $cfOrderId,
-        'order_amount'   => round(floatval($order['total_amount']), 2),
+        'order_amount'   => floatval(number_format($order['total_amount'], 2, '.', '')),
         'order_currency' => 'INR',
         'customer_details' => [
             'customer_id'    => 'CUST_' . $user['id'],
             'customer_name'  => $user['name'] ?: 'Customer',
             'customer_email' => $user['email'] ?: 'customer@pmdairy.com',
-            'customer_phone' => $user['phone']
+            'customer_phone' => $user['phone'] ?: '9999999999'
         ],
         'order_meta' => [
             'return_url' => SITE_URL . '/pages/payment-return.php?order_id=' . $orderId . '&cf_order_id={order_id}',
@@ -107,8 +107,9 @@ if ($action === 'create-order') {
     } else {
         jsonResponse([
             'success' => false,
-            'message' => $res['message'] ?? 'Failed to create payment order'
-        ], 500);
+            'message' => $res['message'] ?? 'Failed to create payment order',
+            'debug'   => $res
+        ], 200); // Temporarily using 200 so the frontend success block can parse the debug info.
     }
 }
 
@@ -150,6 +151,11 @@ if ($action === 'verify') {
             [$paymentId, $orderId],
             'si'
         );
+
+        // Clear user's cart
+        $sessionId = session_id();
+        $db->update("DELETE FROM cart_items WHERE user_id = ? OR (session_id = ? AND user_id IS NULL)", [$user['id'], $sessionId], 'is');
+
         jsonResponse(['success' => true, 'message' => 'Payment verified!', 'payment_status' => 'paid']);
 
     } elseif ($res['order_status'] === 'ACTIVE') {
@@ -183,7 +189,7 @@ if ($action === 'webhook') {
         $payStatus   = $webhookData['data']['payment']['payment_status'] ?? '';
         $cfPaymentId = $webhookData['data']['payment']['cf_payment_id'] ?? '';
 
-        $order = $db->fetchOne("SELECT id FROM orders WHERE cf_order_id = ?", [$cfOrderId], 's');
+        $order = $db->fetchOne("SELECT id, user_id FROM orders WHERE cf_order_id = ?", [$cfOrderId], 's');
 
         if ($order) {
             if ($payStatus === 'SUCCESS') {
@@ -191,6 +197,9 @@ if ($action === 'webhook') {
                     "UPDATE orders SET payment_status = 'paid', cf_payment_id = ?, order_status = 'confirmed' WHERE id = ?",
                     [$cfPaymentId, $order['id']], 'si'
                 );
+                
+                // Clear user's cart (webhook doesn't have session_id, so only clear by user_id)
+                $db->update("DELETE FROM cart_items WHERE user_id = ?", [$order['user_id']], 'i');
             } elseif (in_array($payStatus, ['FAILED', 'CANCELLED', 'VOID'])) {
                 $db->update("UPDATE orders SET payment_status = 'failed' WHERE id = ?", [$order['id']], 'i');
             }
@@ -203,3 +212,8 @@ if ($action === 'webhook') {
 }
 
 jsonResponse(['success' => false, 'message' => 'Invalid action'], 400);
+
+function log_cf_debug($msg, $data) {
+    file_put_contents(__DIR__ . "/cf_debug.log", date("Y-m-d H:i:s") . " - " . $msg . ": " . print_r($data, true) . "\n", FILE_APPEND);
+}
+

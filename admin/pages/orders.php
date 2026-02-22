@@ -3,6 +3,13 @@
  * Admin: Orders Management
  */
 $adminTitle = 'Orders';
+
+// Mark all current orders as "read" by recording this visit timestamp
+// Must be set BEFORE header.php loads so the badge query sees it immediately
+require_once __DIR__ . '/../../config/config.php';
+if (session_status() === PHP_SESSION_NONE) session_start();
+$_SESSION['orders_last_viewed'] = date('Y-m-d H:i:s');
+
 require_once __DIR__ . '/../includes/header.php';
 
 // Get filter values
@@ -52,44 +59,35 @@ $statuses = ['pending', 'confirmed', 'processing', 'out_for_delivery', 'delivere
 
 <h1 class="admin-page-title">Orders Management</h1>
 
-<!-- Filters -->
-<div class="admin-card mb-4">
-    <div class="admin-card-header">
-        <h2>Filters</h2>
-    </div>
-    <form method="GET" class="admin-filters" style="display:flex; gap:15px; flex-wrap:wrap; padding:20px;">
-        <div class="form-group" style="min-width:160px;">
-            <label class="form-label">Status</label>
-            <select name="status" class="form-input form-select">
-                <option value="">All Statuses</option>
-                <?php foreach ($statuses as $s): ?>
-                    <option value="<?= $s ?>" <?= $status === $s ? 'selected' : '' ?>>
-                        <?= ucwords(str_replace('_', ' ', $s)) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div class="form-group" style="min-width:160px;">
-            <label class="form-label">Date From</label>
-            <input type="date" name="date_from" class="form-input" value="<?= $dateFrom ?>">
-        </div>
-        <div class="form-group" style="min-width:160px;">
-            <label class="form-label">Date To</label>
-            <input type="date" name="date_to" class="form-input" value="<?= $dateTo ?>">
-        </div>
-        <div class="form-group" style="display:flex; align-items:flex-end; gap:10px;">
-            <button type="submit" class="btn btn-primary">
-                <i class="fas fa-filter"></i> Filter
-            </button>
-            <a href="<?= SITE_URL ?>/admin/pages/orders.php" class="btn btn-outline-secondary">Reset</a>
-        </div>
-    </form>
-</div>
-
 <!-- Orders Table -->
 <div class="admin-card">
-    <div class="admin-card-header">
+    <div class="admin-card-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
         <h2>All Orders (<?= $pagination['total'] ?>)</h2>
+        <!-- Filters -->
+        <form method="GET" class="admin-filters" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group" style="margin:0; min-width:140px;">
+                <select name="status" class="form-input form-select form-select-sm">
+                    <option value="">All Statuses</option>
+                    <?php foreach ($statuses as $s): ?>
+                        <option value="<?= $s ?>" <?= $status === $s ? 'selected' : '' ?>>
+                            <?= ucwords(str_replace('_', ' ', $s)) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0; min-width:140px;">
+                <input type="date" name="date_from" class="form-input form-select-sm" value="<?= $dateFrom ?>" style="padding:6px 10px;">
+            </div>
+            <div class="form-group" style="margin:0; min-width:140px;">
+                <input type="date" name="date_to" class="form-input form-select-sm" value="<?= $dateTo ?>" style="padding:6px 10px;">
+            </div>
+            <div style="display:flex; gap:8px; align-items:flex-end;">
+                <button type="submit" class="btn btn-primary btn-sm">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+                <a href="<?= SITE_URL ?>/admin/pages/orders.php" class="btn btn-sm" style="background:#f1f5f9; color:#475569; border:1px solid #e2e8f0;">Reset</a>
+            </div>
+        </form>
     </div>
     <div class="admin-table-wrapper">
         <table class="admin-table">
@@ -126,7 +124,7 @@ $statuses = ['pending', 'confirmed', 'processing', 'out_for_delivery', 'delivere
                                 </span>
                             </td>
                             <td>
-                                <select class="form-input form-select form-select-sm order-status-select" data-id="<?= $order['id'] ?>" style="min-width:150px;">
+                                <select class="form-input form-select form-select-sm order-status-select" data-id="<?= $order['id'] ?>" data-prev="<?= $order['order_status'] ?>" style="min-width:150px;">
                                     <?php foreach ($statuses as $s): ?>
                                         <option value="<?= $s ?>" <?= $order['order_status'] === $s ? 'selected' : '' ?>>
                                             <?= ucwords(str_replace('_', ' ', $s)) ?>
@@ -166,32 +164,46 @@ $statuses = ['pending', 'confirmed', 'processing', 'out_for_delivery', 'delivere
     <?php endif; ?>
 </div>
 
-<script>
+<?php
+$adminPageScript = <<<'JS'
 $(document).ready(function() {
     // Update order status via AJAX
     $('.order-status-select').on('change', function() {
         const $select = $(this);
         const orderId = $select.data('id');
         const newStatus = $select.val();
+        const prevStatus = $select.data('prev') || newStatus;
+
+        // Store previous so we can revert on failure
+        $select.data('prev', newStatus);
+        $select.prop('disabled', true);
 
         $.ajax({
             url: SITE_URL + '/api/orders/?action=update-status',
             method: 'POST',
             contentType: 'application/json',
+            dataType: 'json',
+            xhrFields: { withCredentials: true },
             data: JSON.stringify({ order_id: orderId, status: newStatus }),
             success: function(res) {
+                $select.prop('disabled', false);
                 if (res.success) {
-                    showToast('Order status updated to ' + newStatus.replace(/_/g, ' '), 'success');
+                    showToast('Status updated to "' + newStatus.replace(/_/g, ' ') + '"', 'success');
                 } else {
+                    $select.val(prevStatus).data('prev', prevStatus);
                     showToast(res.message || 'Failed to update status', 'error');
                 }
             },
-            error: function() {
-                showToast('Failed to update order status', 'error');
+            error: function(xhr) {
+                $select.prop('disabled', false);
+                $select.val(prevStatus).data('prev', prevStatus);
+                const msg = xhr.responseJSON ? xhr.responseJSON.message : 'Failed to update order status';
+                showToast(msg, 'error');
             }
         });
     });
 });
-</script>
+JS;
+?>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

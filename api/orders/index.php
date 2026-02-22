@@ -116,11 +116,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Get cart items
+    $sessionId = session_id();
     $cartItems = $db->fetchAll(
         "SELECT ci.*, p.name, p.price, p.stock, p.is_available
          FROM cart_items ci JOIN products p ON ci.product_id = p.id
-         WHERE ci.user_id = ?",
-        [$user['id']], 'i'
+         WHERE ci.user_id = ? OR (ci.session_id = ? AND ci.user_id IS NULL)",
+        [$user['id'], $sessionId], 'is'
     );
 
     if (empty($cartItems)) {
@@ -161,8 +162,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
         }
 
-        // Clear cart
-        $db->update("DELETE FROM cart_items WHERE user_id = ?", [$user['id']], 'i');
+        // Clear cart ONLY if COD (online orders clear cart after payment success)
+        if ($paymentMethod === 'cod') {
+            $db->update("DELETE FROM cart_items WHERE user_id = ? OR (session_id = ? AND user_id IS NULL)", [$user['id'], $sessionId], 'is');
+        }
 
         $db->commit();
 

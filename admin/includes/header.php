@@ -11,7 +11,13 @@ $adminPage = basename($_SERVER['PHP_SELF'], '.php');
 
 // Quick stats
 $db = Database::getInstance();
-$todayOrders = $db->fetchOne("SELECT COUNT(*) as c, COALESCE(SUM(total_amount),0) as t FROM orders WHERE DATE(created_at) = CURDATE()");;
+// Orders badge: count orders placed AFTER the last time admin opened the Orders page.
+// Uses max order ID stored in session — more reliable than datetime comparisons.
+$lastSeenId = (int)($_SESSION['orders_last_seen_id'] ?? 0);
+$todayOrders = $db->fetchOne(
+    "SELECT COUNT(*) as c, COALESCE(SUM(total_amount),0) as t FROM orders WHERE id > ?",
+    [$lastSeenId], 'i'
+);
 $totalCustomers = $db->fetchOne("SELECT COUNT(*) as c FROM users WHERE role = 'customer'");
 $activeSubs = $db->fetchOne("SELECT COUNT(*) as c FROM subscriptions WHERE status = 'active'");
 $unreadContacts = $db->fetchOne("SELECT COUNT(*) as c FROM contacts WHERE is_read = 0");
@@ -45,7 +51,7 @@ $unreadContacts = $db->fetchOne("SELECT COUNT(*) as c FROM contacts WHERE is_rea
             </a>
             <a href="<?= SITE_URL ?>/admin/pages/orders.php" class="<?= $adminPage === 'orders' ? 'active' : '' ?>">
                 <i class="fas fa-shopping-cart"></i><span>Orders</span>
-                <?php if ($todayOrders['c'] > 0): ?><span class="nav-badge"><?= $todayOrders['c'] ?></span><?php endif; ?>
+                <?php if ($adminPage !== 'orders' && $todayOrders['c'] > 0): ?><span class="nav-badge"><?= $todayOrders['c'] ?></span><?php endif; ?>
             </a>
             <a href="<?= SITE_URL ?>/admin/pages/products.php" class="<?= $adminPage === 'products' ? 'active' : '' ?>">
                 <i class="fas fa-box"></i><span>Products</span>
