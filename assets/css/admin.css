@@ -802,10 +802,39 @@ hr {
         width: 100%;
         min-width: auto;
     }
+
+    .admin-header {
+        padding: 0 15px;
+        gap: 10px;
+    }
+
+    .admin-header-right {
+        gap: 8px;
+    }
+
+    .admin-welcome {
+        display: none;
+    }
 }
 
 @media (max-width: 480px) {
     .admin-stats-grid {
         grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        height: auto;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+    }
+
+    .admin-user-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+
+    .admin-card {
+        padding: 16px;
     }
 }

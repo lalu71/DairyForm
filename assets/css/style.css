@@ -162,6 +162,14 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  overflow-x: hidden;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
 img,
 picture,
 video,
@@ -5438,7 +5446,7 @@ body.dark-mode .payment-verify-bar { background-color: var(--clr-light-green); }
   .nav-links {
     position: fixed;
     top: 0;
-    right: -300px;
+    right: 0;
     width: 300px;
     height: 100vh;
     background-color: var(--bg-surface);
@@ -5447,13 +5455,14 @@ body.dark-mode .payment-verify-bar { background-color: var(--clr-light-green); }
     padding: 5rem 1.5rem 2rem;
     box-shadow: var(--shadow-xl);
     z-index: calc(var(--z-header) + 1);
-    transition: right var(--transition-base);
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
     overflow-y: auto;
     gap: 0;
   }
 
   .nav-links.active {
-    right: 0;
+    transform: translateX(0);
   }
 
   .nav-links > li > a {
@@ -5491,20 +5500,27 @@ body.dark-mode .payment-verify-bar { background-color: var(--clr-light-green); }
   }
 
   /* User dropdown on mobile */
+  .nav-user {
+    position: relative;
+  }
   .nav-user .dropdown-menu {
-    position: static;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    min-width: 220px;
     opacity: 1;
     visibility: visible;
     transform: none;
-    box-shadow: none;
-    border: none;
-    padding: 0;
     display: none;
-    min-width: auto;
     pointer-events: auto;
-    background-color: transparent;
+    background-color: var(--clr-white);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+    padding: 0.5rem 0;
+    z-index: calc(var(--z-header) + 2);
   }
-
   .nav-user.open .dropdown-menu {
     display: block;
   }
@@ -6267,6 +6283,137 @@ body.dark-mode .payment-verify-bar { background-color: var(--clr-light-green); }
   .checkmark-circle i { font-size: 2rem; }
   .order-items-list, .order-totals { padding-left: 1.25rem; padding-right: 1.25rem; }
   .order-detail-header, .order-info-grid { padding: 1rem 1.25rem; }
+}
+
+/* --------------------------------------------------------------------------
+   42.5 RESPONSIVE - MOBILE ALIGNMENT FIXES (max-width: 640px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  /* Header */
+  .header-top-content {
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: center;
+  }
+  .header-contact-info {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .header-social {
+    justify-content: center;
+  }
+  .nav-content {
+    gap: 0.5rem;
+  }
+  .nav-links {
+    width: min(85vw, 320px);
+  }
+
+  /* Breadcrumb / page hero */
+  .breadcrumb,
+  .breadcrumb-list {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+  .page-hero-title {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+  .page-hero-subtitle {
+    font-size: var(--fs-sm);
+  }
+
+  /* Section text balance */
+  .section-title { text-wrap: balance; }
+  .section-subtitle { text-wrap: pretty; }
+
+  /* Cart */
+  .cart-header-row {
+    display: none;
+  }
+  .cart-item {
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .cart-item-qty,
+  .cart-item-total {
+    width: 100%;
+  }
+  .cart-item-total {
+    text-align: left;
+  }
+  .cart-item-remove {
+    align-self: flex-end;
+  }
+  .cart-summary {
+    position: static;
+  }
+
+  /* Checkout */
+  .checkout-summary {
+    position: static;
+  }
+  .checkout-card h3 {
+    font-size: var(--fs-md);
+  }
+
+  /* Order items */
+  .order-item-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .order-item-row .order-item-info,
+  .order-item-row .order-item-price {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* Tabs */
+  .tabs-wrapper {
+    overflow-x: auto;
+  }
+  .tabs {
+    min-width: max-content;
+  }
+
+  /* Tables / overflow */
+  .table-responsive,
+  .order-table,
+  .admin-table-wrapper {
+    overflow-x: auto;
+  }
+
+  /* Forms & buttons */
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+  }
+  .btn,
+  .btn-lg {
+    white-space: normal;
+  }
+
+  /* Disable heavy scroll animations on small screens */
+  .animate-on-scroll,
+  .animate-on-scroll.fade-up,
+  .animate-on-scroll.slide-left,
+  .animate-on-scroll.slide-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-on-scroll,
+  .animate-on-scroll.fade-up,
+  .animate-on-scroll.slide-left,
+  .animate-on-scroll.slide-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* --------------------------------------------------------------------------

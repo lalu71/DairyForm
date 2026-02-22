@@ -14,6 +14,8 @@ $(window).on('load', function () {
 setTimeout(function () { $('#page-loader').fadeOut(400); }, 3000);
 
 $(document).ready(function () {
+    const isSmallScreen = window.matchMedia('(max-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ==========================================
     // STICKY HEADER
@@ -60,13 +62,22 @@ $(document).ready(function () {
         $navLinks.removeClass('active');
         $(this).removeClass('active');
         $('body').removeClass('menu-open');
+        $('.nav-user').removeClass('open');
+        $('.has-dropdown').removeClass('open');
     });
 
     // Mobile dropdown toggle
     $('.has-dropdown > a').on('click', function (e) {
         if ($(window).width() < 992) {
             e.preventDefault();
-            $(this).parent().toggleClass('dropdown-open');
+            $(this).parent().toggleClass('open');
+        }
+    });
+    // Mobile user dropdown toggle (button based)
+    $(document).on('click', '.nav-user-btn', function (e) {
+        if ($(window).width() < 992) {
+            e.preventDefault();
+            $(this).closest('.nav-user').toggleClass('open');
         }
     });
 
@@ -131,8 +142,24 @@ $(document).ready(function () {
         });
     };
 
-    $(window).on('scroll', animateOnScroll);
-    animateOnScroll(); // Run on load
+    if (isSmallScreen || prefersReducedMotion) {
+        // Avoid heavy scroll animations on small screens
+        $('.animate-on-scroll').addClass('animated');
+    } else if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
+    } else {
+        $(window).on('scroll', animateOnScroll);
+        animateOnScroll(); // Run on load
+    }
 
     // ==========================================
     // TOAST NOTIFICATIONS
